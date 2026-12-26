@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Amp-Dissidence",
+  "kind": "effect",
+  "version": "0.1.0",
+  "parameters": [
+    {
+      "id": "power",
+      "name": "Power",
+      "type": "bool",
+      "default": true,
+      "description": "Turn off for latency-aligned dry audio."
+    },
+    {
+      "id": "inputTrim",
+      "name": "Input Trim",
+      "type": "float",
+      "min": -24,
+      "max": 24,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB",
+      "default": 0,
+      "description": "Adjust DI level before the detector and preamp."
+    },
+    {
+      "id": "gain",
+      "name": "Gain",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "",
+      "default": 6.2,
+      "description": "Increase drive into the first clipping stage."
+    },
+    {
+      "id": "grip",
+      "name": "Grip",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "",
+      "default": 5.5,
+      "description": "Reduce lows before distortion for tighter picking."
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "type": "float",
+      "min": -12,
+      "max": 12,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB",
+      "default": 1,
+      "description": "Cut or boost low end after distortion."
+    },
+    {
+      "id": "mid",
+      "name": "Mid",
+      "type": "float",
+      "min": -12,
+      "max": 12,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB",
+      "default": -2,
+      "description": "Cut or boost the selected midrange band."
+    },
+    {
+      "id": "freq",
+      "name": "Mid Frequency",
+      "type": "float",
+      "min": 300,
+      "max": 1600,
+      "step": 1,
+      "skew": 1,
+      "unit": "Hz",
+      "normalization": "logarithmic",
+      "toNormalized": "log(x / 300) / log(1600 / 300)",
+      "fromNormalized": "round(300 * (1600 / 300) ^ t)",
+      "examples": [
+        {
+          "t": 0,
+          "hz": 300
+        },
+        {
+          "t": 0.5,
+          "hz": 693
+        },
+        {
+          "t": 1,
+          "hz": 1600
+        }
+      ],
+      "default": 600,
+      "description": "Sweep the centre of the Mid control."
+    },
+    {
+      "id": "treble",
+      "name": "Treble",
+      "type": "float",
+      "min": -12,
+      "max": 12,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB",
+      "default": 1,
+      "description": "Cut or boost the treble shelf."
+    },
+    {
+      "id": "impact",
+      "name": "Impact",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "",
+      "default": 4,
+      "description": "Add a brief low-mid boost to attacks. Zero disables it."
+    },
+    {
+      "id": "master",
+      "name": "Master",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "",
+      "default": 5,
+      "description": "Drive the power stage. Zero mutes the amp."
+    },
+    {
+      "id": "gateOn",
+      "name": "Gate Enabled",
+      "type": "bool",
+      "default": false,
+      "description": "Enable the DI-keyed noise gate before the cabinet."
+    },
+    {
+      "id": "threshold",
+      "name": "Gate Threshold",
+      "type": "float",
+      "min": -90,
+      "max": -20,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB",
+      "default": -58,
+      "description": "Raise to reject louder background noise."
+    },
+    {
+      "id": "releaseMs",
+      "name": "Gate Release",
+      "type": "float",
+      "min": 20,
+      "max": 500,
+      "step": 1,
+      "skew": 1,
+      "unit": "ms",
+      "default": 100,
+      "description": "Increase for slower gate closure."
+    },
+    {
+      "id": "cabOn",
+      "name": "Cab Enabled",
+      "type": "bool",
+      "default": true,
+      "description": "Disable the closed 4x12 for an external cabinet."
+    },
+    {
+      "id": "mic",
+      "name": "Mic Position",
+      "type": "float",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "skew": 1,
+      "unit": "%",
+      "default": 35,
+      "description": "Move the microphone from centre (bright) to edge (dark)."
+    },
+    {
+      "id": "outputTrim",
+      "name": "Output Trim",
+      "type": "float",
+      "min": -36,
+      "max": 12,
+      "step": 0.1,
+      "skew": 1,
+      "unit": "dB",
+      "default": 0,
+      "description": "Set level after the cabinet."
+    },
+    {
+      "id": "oversampling",
+      "name": "Oversampling",
+      "type": "choice",
+      "choices": [
+        "Off",
+        "4x"
+      ],
+      "default": 0,
+      "description": "Run the preamp at host rate or four times host rate."
+    }
+  ]
+}
